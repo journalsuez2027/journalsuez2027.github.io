@@ -399,6 +399,7 @@ h1,h2,h3,h4,h5,p{margin:0}
   .foot-cols{grid-template-columns:1fr 1fr;gap:24px}
   .foot-tag{grid-column:1/-1}
   .foot-bottom{flex-direction:column;align-items:flex-start;gap:8px}
+  .foot-demo{padding-top:12px;margin-top:2px;border-top:1px solid rgba(255,255,255,.12)}
   .lead-main h1{text-wrap:pretty}
 }
 
@@ -701,3 +702,11 @@ h1,h2,h3,h4,h5,p{margin:0}
   z-index:99;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;
 }
 .toast.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- سطر التوضيح: المحتوى تجريبي (فوتر كل الصفحات) ---------- */
+.foot-demo-wrap{padding-bottom:2px}
+.foot-demo{
+  margin:0;padding:0 0 14px;
+  font-size:12px;line-height:1.75;letter-spacing:.01em;
+  color:rgba(255,255,255,.52);
+}
