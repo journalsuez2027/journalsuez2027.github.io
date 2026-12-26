@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اتصل بنا — جورنال السويس</title>
+<meta name="description" content="تواصل مع تحرير جورنال السويس: أخبار، تصحيحات، إعلانات.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-nav="">
+
+<!-- ==========================================================
+     الهيدر (الشريط العلوي + اللوجو + النافبار)
+     بيتولّد تلقائيًا من content.js — عدّل النصوص هناك
+     ========================================================== -->
+<div data-site="site-header"></div>
+
+<!-- شريط العاجل — من content.js -->
+<div data-site="ticker"></div>
+
+
+<div class="wrap">
+  <nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span class="sep">/</span><span class="here">اتصل بنا</span></nav>
+</div>
+
+<!-- ==========================================================
+     رأس صفحة اتصل بنا
+     ========================================================== -->
+<div class="wrap">
+  <header class="page-head">
+    <span class="kicker">تواصل</span>
+    <h1>اتصل بنا</h1>
+    <p>خبر، معلومة، تصحيح، أو عرض إعلان — اكتب لنا وسنعود إليك. الفورم هنا للشكل فقط ولا يرسل بيانات فعلية.</p>
+  </header>
+</div>
+
+<div class="wrap contact-grid">
+
+  <!-- ---------- الفورم ---------- -->
+  <div>
+    <form id="contact-form" novalidate>
+      <div class="field">
+        <label for="c-name">الاسم</label>
+        <input id="c-name" name="name" type="text" placeholder="اكتب اسمك">
+      </div>
+      <div class="field">
+        <label for="c-mail">البريد الإلكتروني</label>
+        <input id="c-mail" name="email" type="email" placeholder="name@example.com">
+      </div>
+      <div class="field">
+        <label for="c-topic">الموضوع</label>
+        <select id="c-topic" name="topic">
+          <option>خبر أو معلومة</option>
+          <option>تصحيح خبر</option>
+          <option>إعلان</option>
+          <option>عمل معنا</option>
+          <option>اقتراح أو شكوى</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="c-msg">الرسالة</label>
+        <textarea id="c-msg" name="message" placeholder="اكتب التفاصيل، ولو فيه مستند أو لينك اذكره هنا."></textarea>
+      </div>
+      <button class="btn" type="submit">ابعت الرسالة</button>
+      <p class="form-note" id="contact-msg" hidden></p>
+    </form>
+  </div>
+
+  <!-- ---------- بيانات التواصل ---------- -->
+  <aside>
+    <div class="info-card">
+      <h3>البريد الإلكتروني</h3>
+      <p>للتحرير والأخبار:<br><a href="mailto:editorial@journalsuez.example">editorial@journalsuez.example</a></p>
+      <p style="margin-top:8px">للإعلان:<br><a href="mailto:ads@journalsuez.example">ads@journalsuez.example</a></p>
+    </div>
+    <div class="info-card">
+      <h3>مقر التحرير</h3>
+      <p>السويس — مصر<br>وسط المدينة، بالقرب من الكورنيش.</p>
+    </div>
+    <div class="info-card">
+      <h3>مواعيد العمل</h3>
+      <ul class="hours">
+        <li><span>السبت — الخميس</span><b>10:00 — 18:00</b></li>
+        <li><span>الجمعة</span><b>مغلق</b></li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>تابعنا</h3>
+      <p>الحسابات الرسمية:<br>#جورنال_السويس</p>
+    </div>
+  </aside>
+
+</div>
+
+<!-- ==========================================================
+     النشرة — بيتولّد محتواها من content.js
+     ========================================================== -->
+<section class="newsletter" id="subscribe" data-site="newsletter"></section>
+
+
+<!-- ==========================================================
+     الفوتر — بيتولّد تلقائيًا من content.js
+     ========================================================== -->
+<div data-site="site-footer"></div>
+
+<script src="content.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
