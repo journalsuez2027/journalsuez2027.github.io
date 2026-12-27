@@ -591,6 +591,12 @@ h1,h2,h3,h4,h5,p{margin:0}
 .info-card h3{font-size:15px;font-weight:900;color:var(--navy);margin-bottom:8px}
 .info-card p{font-size:14px;line-height:1.95;color:#454C5E}
 .info-card a{color:var(--red);font-weight:700}
+.info-card .map-link{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;
+  padding:8px 12px;border:1px solid var(--rule-2);border-radius:8px;background:#fff;
+}
+.info-card .map-link:hover{border-color:var(--red)}
+.info-card .map-link .ext{font-size:13px;line-height:1}
 .info-card .hours li{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:#454C5E;padding:5px 0;border-bottom:1px dashed var(--rule-2)}
 .info-card .hours li:last-child{border-bottom:0}
 .info-card .hours b{font-weight:800;color:var(--navy)}
