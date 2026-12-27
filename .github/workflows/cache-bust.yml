@@ -1,0 +1,65 @@
+# كسر الكاش تلقائيًا: كل مرة ينشر أي حد على main، الأرقام اللي بعد ?v= في كل صفحة
+# بتتغيّر لرقم جديد، فالمتصفحات بتجيب styles.css و site.js و content.js الجديدة فورًا
+# بدل ما تفضل على نسخة قديمة 10 دقايق (GitHub Pages بيبعت max-age=600).
+name: cache-bust
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: cache-bust
+  cancel-in-progress: false
+
+jobs:
+  stamp:
+    # الكوميت اللي بيعمله البوت نفسه بيتخطّى عشان مايحصلش لفّ لا نهائي
+    if: ${{ !startsWith(github.event.head_commit.message || '', 'cache-bust:') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: اكتب رقم الإصدار في كل الصفحات
+        run: |
+          V=$(date -u +%Y%m%d%H%M)
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+          python3 - "$V" <<'PY'
+          import glob, re, sys
+          v = sys.argv[1]
+          pat = re.compile(
+              r'((?:href|src)=")((?:fonts/fonts\.css)|(?:styles\.css)|(?:content\.js)|(?:site\.js))(?:\?v=[^"]*)?(")'
+          )
+          changed = []
+          for p in sorted(glob.glob('*.html')):
+              s = open(p, encoding='utf-8').read()
+              new = pat.sub(lambda m: m.group(1) + m.group(2) + '?v=' + v + m.group(3), s)
+              if new != s:
+                  open(p, 'w', encoding='utf-8').write(new)
+                  changed.append(p)
+          print('stamped', len(changed), 'pages with', v)
+          PY
+
+      - name: اعمل كوميت وارفع
+        run: |
+          git config user.name "cache-bust bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "مفيش تغيير"; exit 0
+          fi
+          git commit -m "cache-bust: v=$VERSION"
+          git push
+
+      - name: اطلب بناء جديد للصفحات
+        # الدفع بتوكن الأكشنز مش بيفتح بناء Pages لوحده، فبنطلبه بالAPI
+        run: |
+          sleep 5
+          curl -sS -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" \
+            -o /dev/null -w "pages build request: %{http_code}\n"
