@@ -47,10 +47,9 @@ h1,h2,h3,h4,h5,p{margin:0}
 .brand img{height:78px;width:auto}
 .mast-mid{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .mast-kicker{
-  font-size:12px;font-weight:800;color:var(--red);
-  letter-spacing:.04em;margin:0;
+  font-size:14.5px;font-weight:900;color:var(--red);
+  letter-spacing:.01em;margin:0;
 }
-.mast-sub{font-size:12.5px;color:var(--muted);margin:0}
 .mast-line{width:150px;height:1px;background:var(--rule-2)}
 .mast-tools{display:flex;align-items:center;gap:12px;justify-content:flex-end}
 .search{display:flex;align-items:center;border:1px solid var(--rule-2);background:#fff;height:38px;border-radius:8px;overflow:hidden}
@@ -421,8 +420,7 @@ h1,h2,h3,h4,h5,p{margin:0}
 .op-more a{font-size:16px;font-weight:800;color:var(--navy);line-height:1.55}
 .op-more a:hover{color:var(--red)}
 .op-more span{font-size:12px;color:var(--muted);white-space:nowrap;flex:none}
-.mast-kicker{font-size:12.5px}
-.mast-sub{font-size:13px}
+.mast-kicker{font-size:13.5px}
 .mast-line{width:200px}
 @media (max-width:960px){
   .sports-grid{grid-template-columns:1fr}

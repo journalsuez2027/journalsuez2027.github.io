@@ -12,8 +12,7 @@
 /* ---------- بيانات الموقع العامة ---------- */
 const SITE = {
   name: "جورنال السويس",
-  tagline: "جريدة السويس الإلكترونية",
-  sub: "أخبار المدينة والمجرى الملاحي منذ 2026",
+  tagline: "جورنال السويس الإلكتروني",
   hashtag: "#جورنال_السويس",
   date: "الأحد 27 ديسمبر 2026",
   issue: "العدد 142",
@@ -127,7 +126,6 @@ function renderHeader() {
       '<div class="mast-mid">' +
         '<div class="mast-line"></div>' +
         '<p class="mast-kicker">' + SITE.tagline + '</p>' +
-        '<p class="mast-sub">' + SITE.sub + '</p>' +
         '<div class="mast-line"></div>' +
       '</div>' +
       '<div class="mast-tools">' +
