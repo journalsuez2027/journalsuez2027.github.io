@@ -33,6 +33,30 @@ document.querySelectorAll('[data-site="newsletter"]').forEach(function (el) { el
   window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(setTickerSpeed, 200); });
 })();
 
+/* 1ج) وقت آخر تحديث حقيقي: بنقرا تاريخ النشر من هيدر الصفحة نفسها (last-modified)
+   وبيتحوّل لتوقيت القاهرة. لو القيمة مش موجودة أو مش مفهومة، الجزء كله بيتخفي
+   بدل ما نعرض وقت مزيف. */
+(function () {
+  var el = document.querySelector('.ticker-time');
+  if (!el) return;
+  function hide() { el.hidden = true; el.textContent = ''; }
+  try {
+    fetch(location.href, { method: 'HEAD', cache: 'no-store' })
+      .then(function (res) { return res.headers.get('last-modified'); })
+      .then(function (lm) {
+        if (!lm) return hide();
+        var d = new Date(lm);
+        if (isNaN(d.getTime())) return hide();
+        var time = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false
+        }).format(d);
+        el.textContent = 'آخر تحديث ' + time;
+        el.hidden = false;
+      })
+      .catch(hide);
+  } catch (e) { hide(); }
+})();
+
 /* 2) تعليم القسم الحالي في النافبار */
 (function () {
   var current = document.body.getAttribute('data-nav');

@@ -17,7 +17,6 @@ const SITE = {
   date: "الأحد 27 ديسمبر 2026",
   issue: "العدد 142",
   weather: "السويس 21°",
-  tickerUpdated: "آخر تحديث 21:00",
   about: "منصة إخبارية من مدينة السويس: أخبار المدينة والمجرى الملاحي والاقتصاد والثقافة، بتحرير يعتمد على المعلومة الموثقة.",
   copyright: "© 2026 جورنال السويس — جميع الحقوق محفوظة.",
   /* سطر التوضيح اللي بيظهر في فوتر كل الصفحات — غيّر النص هنا وبيتغير في الموقع كله */
@@ -163,7 +162,8 @@ function renderTicker() {
       '<ul class="ticker-list">' + items + '</ul>' +
       '<ul class="ticker-list" aria-hidden="true">' + itemsDup + '</ul>' +
     '</div></div>' +
-    '<span class="ticker-time">' + SITE.tickerUpdated + '</span>' +
+    /* وقت آخر تحديث: بيتحسب من تاريخ نشر الصفحة نفسه — مش نص ثابت */
+    '<span class="ticker-time" hidden></span>' +
   '</div></div>';
 }
 
