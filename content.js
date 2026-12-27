@@ -152,9 +152,17 @@ function renderTicker() {
   const items = TICKER.map(function (t) {
     return '<li><a href="' + t.href + '">' + t.text + '</a></li>';
   }).join('');
+  // النسخة التانية للّفة: مخفية عن قارئ الشاشة ومش بتاخد focus بالكيبورد
+  const itemsDup = TICKER.map(function (t) {
+    return '<li><a href="' + t.href + '" tabindex="-1">' + t.text + '</a></li>';
+  }).join('');
+  // الشريط بيمشي: نسختين من نفس العناوين جوه مسار واحد، عشان اللفة تبقى seamless
   return '<div class="ticker"><div class="wrap ticker-in">' +
     '<span class="ticker-tag"><span class="dot"></span>عاجل</span>' +
-    '<ul class="ticker-list">' + items + '</ul>' +
+    '<div class="ticker-scroll"><div class="ticker-track">' +
+      '<ul class="ticker-list">' + items + '</ul>' +
+      '<ul class="ticker-list" aria-hidden="true">' + itemsDup + '</ul>' +
+    '</div></div>' +
     '<span class="ticker-time">' + SITE.tickerUpdated + '</span>' +
   '</div></div>';
 }

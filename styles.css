@@ -771,3 +771,35 @@ h1,h2,h3,h4,h5,p{margin:0}
 /* ---------- كروت وبانلات ---------- */
 .aside-card,.info-card,.member,.value,.opinion-card,.sport-note,
 .mostread,.cta,.pullquote,.keynums,.pending{border-radius:var(--r-md)}
+
+/* =========================================================================
+   شريط عاجل متحرك — العناوين بتدخل من الشمال وتمشي ناحية اليمين لمكان شريط عاجل
+   ========================================================================= */
+.ticker-in{overflow:hidden}
+.ticker-scroll{flex:1 1 auto;min-width:0;overflow:hidden;position:relative;direction:ltr}
+.ticker-track{
+  display:flex;direction:ltr;width:max-content;
+  will-change:transform;
+  animation:tickerMove 60s linear infinite;
+}
+.ticker-track > .ticker-list{
+  flex:none;min-width:0;overflow:visible;direction:rtl;gap:0;
+}
+.ticker-track > .ticker-list li{white-space:nowrap}
+.ticker-scroll:hover .ticker-track{animation-play-state:paused}
+@keyframes tickerMove{
+  from{transform:translateX(-50%)}
+  to{transform:translateX(0)}
+}
+@media (max-width:720px){
+  .ticker-in{flex-wrap:nowrap;align-items:center;height:auto;padding:9px 0;gap:10px}
+  .ticker-track > .ticker-list li{
+    display:block;white-space:nowrap;font-size:12.5px;line-height:1.5;padding-right:22px;
+  }
+  .ticker-track > .ticker-list li::before{display:block}
+  .ticker-time{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .ticker-track{animation:none;transform:none}
+  .ticker-track > .ticker-list[aria-hidden="true"]{display:none}
+}

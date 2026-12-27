@@ -15,6 +15,24 @@ document.querySelectorAll('[data-site="site-footer"]').forEach(function (el) { e
 document.querySelectorAll('[data-site="mostread"]').forEach(function (el) { el.innerHTML = renderMostRead(); });
 document.querySelectorAll('[data-site="newsletter"]').forEach(function (el) { el.innerHTML = renderNewsletter(); });
 
+/* 1ب) سرعة شريط العاجل: سرعة ثابتة بالبكسل مهما كان عرض الشاشة */
+(function () {
+  function setTickerSpeed() {
+    document.querySelectorAll('.ticker-track').forEach(function (track) {
+      var list = track.querySelector('.ticker-list');
+      if (!list) return;
+      var w = list.getBoundingClientRect().width;
+      if (!w) return;
+      var seconds = Math.max(18, w / 70); // 70 بكسل في الثانية
+      track.style.animationDuration = seconds.toFixed(1) + 's';
+    });
+  }
+  setTickerSpeed();
+  window.addEventListener('load', setTickerSpeed);
+  var t;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(setTickerSpeed, 200); });
+})();
+
 /* 2) تعليم القسم الحالي في النافبار */
 (function () {
   var current = document.body.getAttribute('data-nav');
