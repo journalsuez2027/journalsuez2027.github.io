@@ -109,7 +109,8 @@ function renderHeader() {
   '<div class="topbar">' +
     '<div class="wrap topbar-in">' +
       '<div class="topbar-right">' +
-        '<span class="date">' + SITE.date + '</span><span class="sep"></span>' +
+        /* التاريخ + الوقت: site.js بيحدّثهم من توقيت القاهرة، ولو مش اشتغل يفضل التاريخ الثابت */
+        '<span class="date"><span class="date-text">' + SITE.date + '</span><span class="clock" hidden></span></span><span class="sep"></span>' +
         '<span>' + SITE.issue + '</span><span class="sep"></span>' +
         '<span>' + SITE.weather + '</span>' +
       '</div>' +

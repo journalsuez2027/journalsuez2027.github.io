@@ -57,6 +57,36 @@ document.querySelectorAll('[data-site="newsletter"]').forEach(function (el) { el
   } catch (e) { hide(); }
 })();
 
+/* 1د) التاريخ والوقت في الشريط العلوي: بيتحسبوا من نفس اللحظة بتوقيت القاهرة،
+   فالوقت بيتحدّث لوحده، ولو اليوم اتغيّر والصفحة مفتوحة التاريخ بيتغيّر معاه.
+   لو Intl مش متاح، الوقت بيفضل مخفي والتاريخ الثابت اللي في المحتوى بيفضل زي ما هو. */
+(function () {
+  var box = document.querySelector('.topbar .date');
+  if (!box) return;
+  var dateEl = box.querySelector('.date-text');
+  var clockEl = box.querySelector('.clock');
+  if (!dateEl || !clockEl) return;
+  var df, tf;
+  try {
+    df = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
+      timeZone: 'Africa/Cairo', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    });
+    tf = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false
+    });
+  } catch (e) { clockEl.hidden = true; return; }
+  function tick() {
+    var now = new Date();
+    try {
+      dateEl.textContent = df.format(now).replace(/[،,]/g, '');
+      clockEl.textContent = '· ' + tf.format(now);
+      clockEl.hidden = false;
+    } catch (e) { clockEl.hidden = true; }
+  }
+  tick();
+  setInterval(tick, 20000);
+})();
+
 /* 2) تعليم القسم الحالي في النافبار */
 (function () {
   var current = document.body.getAttribute('data-nav');
