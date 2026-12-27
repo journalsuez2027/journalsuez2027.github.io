@@ -42,9 +42,7 @@ const NAV = [
 /* ---------- حسابات السوشيال ---------- */
 /* حطّ لينك الحساب مكان # لما الحسابات تتعمل */
 const SOCIAL = [
-  { name: "فيسبوك",   url: "#", icon: "facebook" },
-  { name: "إنستجرام", url: "#", icon: "instagram" },
-  { name: "يوتيوب",   url: "#", icon: "youtube" }
+  { name: "فيسبوك", label: "صفحة جورنال السويس على فيسبوك", url: "https://www.facebook.com/share/19C44EoTET/", icon: "facebook" }
 ];
 
 /* ---------- شريط العاجل ---------- */
@@ -93,15 +91,13 @@ const FOOTER_PAPER = [
 
 const ICONS = {
   facebook: '<svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.25-1.5 1.5-1.5H16.6V4.4A21 21 0 0 0 14.3 4.3c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>',
-  instagram: '<svg viewBox="0 0 24 24"><path d="M12 7.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2zm0 7.6a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM17 2.5H7A4.5 4.5 0 0 0 2.5 7v10A4.5 4.5 0 0 0 7 21.5h10a4.5 4.5 0 0 0 4.5-4.5V7A4.5 4.5 0 0 0 17 2.5zm2.9 14.4a2.9 2.9 0 0 1-2.9 2.9H7a2.9 2.9 0 0 1-2.9-2.9V7A2.9 2.9 0 0 1 7 4.1h10A2.9 2.9 0 0 1 19.9 7zM17.6 5.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></svg>',
-  youtube: '<svg viewBox="0 0 24 24"><path d="M21.6 7.2s-.2-1.4-.8-2c-.7-.8-1.5-.8-1.9-.9C16.9 4.1 12 4.1 12 4.1s-4.9 0-6.9.2c-.4 0-1.2.1-1.9.9-.6.6-.8 2-.8 2S2.2 8.8 2.2 10.5v1.6c0 1.6.2 3.3.2 3.3s.2 1.4.8 2c.7.8 1.7.8 2.1.9 1.5.1 6.7.2 6.7.2s4.9 0 6.9-.2c.4 0 1.2-.1 1.9-.9.6-.6.8-2 .8-2s.2-1.6.2-3.3v-1.6c0-1.7-.2-3.3-.2-3.3zM10 14.6V8.9l5.3 2.9z"/></svg>',
   search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
 };
 
 function socialHTML(dark) {
   const cls = dark ? "social social-dark" : "social";
   return '<div class="' + cls + '">' + SOCIAL.map(function (s) {
-    return '<a href="' + s.url + '" aria-label="' + s.name + '">' + ICONS[s.icon] + '</a>';
+    return '<a href="' + s.url + '" target="_blank" rel="noopener" aria-label="' + (s.label || s.name) + '">' + ICONS[s.icon] + '</a>';
   }).join('') + '</div>';
 }
 
