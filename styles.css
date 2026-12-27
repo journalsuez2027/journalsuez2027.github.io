@@ -53,7 +53,7 @@ h1,h2,h3,h4,h5,p{margin:0}
 .mast-sub{font-size:12.5px;color:var(--muted);margin:0}
 .mast-line{width:150px;height:1px;background:var(--rule-2)}
 .mast-tools{display:flex;align-items:center;gap:12px;justify-content:flex-end}
-.search{display:flex;align-items:center;border:1px solid var(--rule-2);background:#fff;height:38px}
+.search{display:flex;align-items:center;border:1px solid var(--rule-2);background:#fff;height:38px;border-radius:8px;overflow:hidden}
 .search input{
   border:0;outline:0;font-family:inherit;font-size:13px;width:168px;
   padding:0 12px;background:transparent;color:var(--ink);
@@ -67,7 +67,7 @@ h1,h2,h3,h4,h5,p{margin:0}
 .btn-sub{
   display:inline-flex;align-items:center;justify-content:center;
   height:38px;padding:0 20px;background:var(--red);color:#fff;
-  font-size:13.5px;font-weight:800;
+  font-size:13.5px;font-weight:800;border-radius:8px;
 }
 .btn-sub:hover{background:#8E010D}
 
@@ -96,7 +96,7 @@ h1,h2,h3,h4,h5,p{margin:0}
 .ticker-in{display:flex;align-items:center;gap:18px;height:48px;overflow:hidden}
 .ticker-tag{
   display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;
-  font-size:13px;font-weight:900;padding:5px 12px;white-space:nowrap;flex:none;
+  font-size:13px;font-weight:900;padding:5px 12px;white-space:nowrap;flex:none;border-radius:8px;
 }
 .ticker-tag .dot{width:7px;height:7px;background:#fff;border-radius:50%;animation:pulse 1.6s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
@@ -595,7 +595,7 @@ h1,h2,h3,h4,h5,p{margin:0}
 .info-card .hours b{font-weight:800;color:var(--navy)}
 
 /* ---------- البحث ---------- */
-.search-page-form{display:flex;margin-top:18px;max-width:660px}
+.search-page-form{display:flex;margin-top:18px;max-width:660px;border-radius:8px;overflow:hidden}
 .search-page-form input{
   flex:1;min-width:0;border:1px solid var(--rule-2);border-left:0;height:48px;padding:0 16px;
   font-family:inherit;font-size:15px;outline:0;color:var(--ink);
