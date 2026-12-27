@@ -25,7 +25,7 @@ jobs:
 
       - name: اكتب رقم الإصدار في كل الصفحات
         run: |
-          V=$(date -u +%Y%m%d%H%M)
+          V=$(TZ=Africa/Cairo date +%Y%m%d%H%M)  # بتوقيت القاهرة عشان الرقم يبقى مفهوم
           echo "VERSION=$V" >> "$GITHUB_ENV"
           python3 - "$V" <<'PY'
           import glob, re, sys
