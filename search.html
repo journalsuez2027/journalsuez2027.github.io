@@ -35,7 +35,7 @@
       <input id="search-page-input" type="search" name="q" placeholder="اكتب كلمة للبحث في الموقع" aria-label="بحث">
       <button type="submit" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     </form>
-    <p class="res-count">نتائج البحث عن <b id="q-word">كل الأخبار</b> — <b>6</b> نتائج، مرتبة من الأحدث.</p>
+    <p class="res-count">نتائج البحث عن <b id="q-word">كل الأخبار</b> — <b id="res-num">6</b> نتائج، مرتبة من الأحدث.</p>
   </header>
 </div>
 
@@ -43,43 +43,9 @@
 
   <!-- ---------- النتائج ---------- -->
   <div>
-      <article class="result">
-        <div class="line">أخبار السويس / جورنال السويس</div>
-        <h3><a href="article-kornish.html">السويس تفتح ملف الكورنيش الجديد: 4 كيلومترات مشاة على ضفة المجرى الملاحي</a></h3>
-        <p>الممشى الجديد يمتد نحو أربعة كيلومترات على الضفة الغربية للمجرى الملاحي، ويضم مسارًا للمشاة وآخر للدراجات ومساحات خضراء وأسواقًا للحرف الصغيرة.</p>
-        <div class="url">article-kornish.html</div>
-      </article>
-      <article class="result">
-        <div class="line">تحقيقات / جورنال السويس</div>
-        <h3><a href="article-rainwater.html">أين تذهب مياه الأمطار؟ حكاية شبكة تصريف لم تكتمل</a></h3>
-        <p>تتبعنا مسار المياه من الأحياء القديمة إلى المصارف، ووثّقنا الفجوة بين الخطة والتنفيذ في ستة أحياء.</p>
-        <div class="url">article-rainwater.html</div>
-      </article>
-      <article class="result">
-        <div class="line">اقتصاد / جورنال السويس</div>
-        <h3><a href="article-cement.html">أسعار الأسمنت في السويس ترتفع مع بدء موسم البناء</a></h3>
-        <p>ارتفاع تدريجي في أسعار مواد البناء خلال ديسمبر، مع زيادة الطلب قبيل موسم البناء وتغيرات في تكاليف النقل.</p>
-        <div class="url">article-cement.html</div>
-      </article>
-      <article class="result">
-        <div class="line">رياضة / جورنال السويس</div>
-        <h3><a href="article-academy.html">3 مواهب من ناشئي السويس إلى صفوف منتخب المحافظة للموسم الجديد</a></h3>
-        <p>ثلاثة لاعبين من مواليد 2009 و2010 انضموا إلى الفريق الأول بعد موسم كامل من المتابعة في دوري الناشئين ودوري الأحياء.</p>
-        <div class="url">article-academy.html</div>
-      </article>
-      <article class="result">
-        <div class="line">ثقافة / جورنال السويس</div>
-        <h3><a href="article-culture.html">قصر ثقافة السويس يستضيف معرضًا للفن التشكيلي لأبناء المحافظة</a></h3>
-        <p>نحو أربعين فنانًا، بينهم طلاب كليات الفنون وأسماء تعرض للمرة الأولى، في معرض يمتد أسبوعين.</p>
-        <div class="url">article-culture.html</div>
-      </article>
-      <article class="result">
-        <div class="line">مقالات / جورنال السويس</div>
-        <h3><a href="article-opinion.html">لماذا تحتاج الصحافة المحلية إلى بيانات مفتوحة؟</a></h3>
-        <p>كل حديث عن تطوير المدينة يبدأ بالأرقام وينتهي عندها، وأحدًا لا يسأل: من يملك هذه الأرقام؟</p>
-        <div class="url">article-opinion.html</div>
-      </article>
-    <p class="res-count">لو النتيجة مش موجودة، جرّب كلمة أقصر، أو ابدأ من <a href="section-news.html">أخبار السويس</a>.</p>
+      <!-- النتائج بتتولّد من فهرس البحث في site.js -->
+      <div id="search-results"></div>
+      <p class="res-count" id="res-empty" hidden>مفيش نتائج بالكلمة دي. جرّب كلمة أقصر، أو ابدأ من <a href="section-news.html">أخبار السويس</a>.</p>
   </div>
 
   <!-- ---------- السايدبار ---------- -->

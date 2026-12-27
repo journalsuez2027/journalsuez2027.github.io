@@ -710,3 +710,14 @@ h1,h2,h3,h4,h5,p{margin:0}
   font-size:12px;line-height:1.75;letter-spacing:.01em;
   color:rgba(255,255,255,.52);
 }
+
+/* ---------- سطر مصدر الخبر ---------- */
+.art-source{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule);font-size:13.5px;line-height:1.9;color:var(--muted)}
+.art-source a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.art-source a:hover{color:var(--red)}
+
+/* ---------- قسم لسه بيتبني ---------- */
+.pending{max-width:660px;margin:8px 0 70px;padding:30px 32px;background:var(--paper);border-right:4px solid var(--red)}
+.pending h2{font-size:22px;font-weight:900;color:var(--navy);margin-bottom:10px}
+.pending p{font-size:15.5px;line-height:1.95;color:var(--muted);margin-bottom:10px}
+.pending a{color:var(--navy);font-weight:700;text-decoration:underline}
