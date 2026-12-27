@@ -471,7 +471,7 @@ h1,h2,h3,h4,h5,p{margin:0}
 .page-head::after{content:"";position:absolute;right:0;bottom:-3px;width:130px;height:3px;background:var(--red)}
 
 /* ---------- تخطيط بسايدبار ---------- */
-.with-side{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:52px;padding:30px 0 50px;align-items:start}
+.with-side{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:52px;padding-top:30px;padding-bottom:50px;align-items:start}
 .side{display:flex;flex-direction:column;gap:26px}
 .aside-card{border:1px solid var(--rule);padding:18px 20px 20px}
 .aside-card h3{font-size:16px;font-weight:900;color:var(--navy);margin-bottom:10px}
@@ -565,7 +565,7 @@ h1,h2,h3,h4,h5,p{margin:0}
 .policy p{font-size:14px;line-height:1.9;color:#525A6C;margin-top:4px}
 
 /* ---------- اتصل بنا ---------- */
-.contact-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:48px;padding:34px 0 52px;align-items:start}
+.contact-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:48px;padding-top:34px;padding-bottom:52px;align-items:start}
 .field{margin-bottom:16px}
 .field label{display:block;font-size:13px;font-weight:800;color:var(--navy);margin-bottom:7px}
 .field input,.field select,.field textarea{
@@ -676,7 +676,7 @@ h1,h2,h3,h4,h5,p{margin:0}
   color:#fff;background:rgba(255,255,255,.12);border-right:3px solid var(--red);
   font-size:12.5px;padding:8px 12px;margin-top:10px;flex-basis:100%;
 }
-.pad{padding:34px 0 52px}
+.pad{padding-top:34px;padding-bottom:52px}
 .prose{max-width:80ch}
 .prose p{font-size:16.5px;line-height:2.05;color:#242C3D;margin-top:14px}
 .about-sub{font-size:27px;font-weight:900;color:var(--navy);margin-top:40px;letter-spacing:-.01em}
@@ -745,3 +745,30 @@ h1,h2,h3,h4,h5,p{margin:0}
   .search{grid-column:1/-1;grid-row:2;display:flex;width:100%;height:36px}
   .search input{width:auto;flex:1;min-width:0;font-size:13px}
 }
+
+/* =========================================================================
+   الزوايا الدائرية على مستوى الموقع كله
+   عيلة واحدة: --r-sm للأزرار والخانات والوسوم والأيقونات والصور الصغيرة،
+   --r-md للكروت والبانلات الكبيرة والصور الكبيرة (عشان الكارت الكبير
+   مايبقاش حاد جنب زرار صغير).
+   السطور الكاملة (التوب بار، النافبار، شريط عاجل، الفوتر، النشرة،
+   الماستهد، الأقسام الملوّنة) بتفضل مربعة زي ما هي.
+   ========================================================================= */
+:root{ --r-sm:8px; --r-md:12px; }
+
+/* ---------- صور ---------- */
+.fig,.mini-fig,.newslist .thumb{border-radius:var(--r-sm)}
+.fig img,.mini-fig img,.newslist .thumb img{border-radius:inherit}
+/* الصور الكبيرة في الخبر والرئيسية */
+.art-hero .fig,.art-fig .fig,.lead-main .fig,.invest-main .fig,.sport-lead .fig{border-radius:var(--r-md)}
+
+/* ---------- أزرار وخانات ووسوم وأيقونات ---------- */
+.btn,.btn-navy,
+.field input,.field select,.field textarea,
+.tags a,.art-kicker,.invest-head .tag,.err-links a,
+.share a,.social-dark a,.logo-plate,
+.form-note,.toast{border-radius:var(--r-sm)}
+
+/* ---------- كروت وبانلات ---------- */
+.aside-card,.info-card,.member,.value,.opinion-card,.sport-note,
+.mostread,.cta,.pullquote,.keynums,.pending{border-radius:var(--r-md)}
