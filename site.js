@@ -47,10 +47,21 @@ document.querySelectorAll('form[data-news]').forEach(function (form) {
   });
 });
 
-/* 5) فورم اتصل بنا: تحقق بسيط + رسالة نجاح */
+/* 5) فورم اتصل بنا: بيتبعت فعلًا على Formspree (من غير ما الصفحة تخرج) */
 (function () {
   var form = document.querySelector('#contact-form');
   if (!form) return;
+  var ENDPOINT = 'https://formspree.io/f/mvkrdevw';
+  var note = document.querySelector('#contact-msg');
+  var btn = form.querySelector('button[type="submit"]');
+
+  function show(html, cls) {
+    if (!note) return;
+    note.innerHTML = html;
+    note.className = 'form-note' + (cls ? ' ' + cls : '');
+    note.hidden = false;
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = form.querySelector('[name="name"]');
@@ -63,14 +74,29 @@ document.querySelectorAll('form[data-news]').forEach(function (form) {
       f.classList.toggle('is-bad', bad);
       if (bad) ok = false;
     });
-    var note = document.querySelector('#contact-msg');
-    if (!ok) { if (note) { note.textContent = 'راجع الحقول المعلّمة بالأحمر.'; note.className = 'form-note is-err'; note.hidden = false; } return; }
-    form.reset();
-    if (note) {
-      note.innerHTML = 'الفورم لسه مش متوصل باستقبال رسائل. ابعت نفس التفاصيل في رسالة على <a href="https://www.facebook.com/share/19C44EoTET/" target="_blank" rel="noopener">صفحتنا في فيسبوك</a> وهنرد عليك.';
-      note.className = 'form-note is-ok';
-      note.hidden = false;
-    }
+    if (!ok) { show('راجع الحقول المعلّمة بالأحمر.', 'is-err'); return; }
+
+    var data = new FormData(form);
+    if (!data.get('_subject')) data.append('_subject', 'جورنال السويس — رسالة جديدة من الموقع');
+
+    if (btn) { btn.disabled = true; }
+    show('بنجهّز رسالتك…', '');
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; });
+    }).then(function (res) {
+      if (!res.ok || (res.body && res.body.ok === false)) throw new Error('send failed');
+      form.reset();
+      show('وصلت رسالتك. هنرد عليك في أقرب وقت.', 'is-ok');
+    }).catch(function () {
+      show('الرسالة ما وصلتش. جرّب تبعتها تاني، أو ابعتلنا على <a href="https://www.facebook.com/share/19C44EoTET/" target="_blank" rel="noopener">صفحتنا في فيسبوك</a>.', 'is-err');
+    }).then(function () {
+      if (btn) { btn.disabled = false; }
+    });
   });
 })();
 
