@@ -67,7 +67,7 @@ document.querySelectorAll('form[data-news]').forEach(function (form) {
     if (!ok) { if (note) { note.textContent = 'راجع الحقول المعلّمة بالأحمر.'; note.className = 'form-note is-err'; note.hidden = false; } return; }
     form.reset();
     if (note) {
-      note.textContent = 'وصلت رسالتك. هنرد على البريد اللي كتبته في أقرب وقت.';
+      note.innerHTML = 'الفورم لسه مش متوصل باستقبال رسائل. ابعت نفس التفاصيل في رسالة على <a href="https://www.facebook.com/share/19C44EoTET/" target="_blank" rel="noopener">صفحتنا في فيسبوك</a> وهنرد عليك.';
       note.className = 'form-note is-ok';
       note.hidden = false;
     }
@@ -176,7 +176,6 @@ const SEARCH_INDEX = [
   box.innerHTML = hits.map(function (item) {
     return '<article class="result"><div class="line">' + clean(item.section) + ' / جورنال السويس</div>' +
       '<h3><a href="' + item.href + '">' + clean(item.title) + '</a></h3>' +
-      '<p>' + clean(item.deck) + '</p>' +
-      '<div class="url">' + item.href + '</div></article>';
+      '<p>' + clean(item.deck) + '</p></article>';
   }).join('');
 })();
