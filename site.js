@@ -36,13 +36,19 @@ document.querySelectorAll('[data-site="newsletter"]').forEach(function (el) { el
   window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(setTickerSpeed, 200); });
 })();
 
-/* 1ج) وقت آخر تحديث حقيقي: بنقرا تاريخ النشر من هيدر الصفحة نفسها (last-modified)
-   وبيتحوّل لتوقيت القاهرة. لو القيمة مش موجودة أو مش مفهومة، الجزء كله بيتخفي
-   بدل ما نعرض وقت مزيف. */
+/* 1ج) وقت آخر تحديث حقيقي: بنقرا تاريخ آخر تعديل من هيدر الصفحة نفسها (last-modified)
+   وبيتحوّل لتوقيت القاهرة بصيغة 12 ساعة (ص/م). نفس القيمة بتتحط في الشريط العلوي
+   وفي شريط «عاجل» عشان ما يختلفوش. لو القيمة مش موجودة أو مش مفهومة، الجزئين
+   بيتخفوا بدل ما نعرض وقت مزيف. */
 (function () {
-  var el = document.querySelector('.ticker-time');
-  if (!el) return;
-  function hide() { wrap.hidden = true; el.textContent = ''; }
+  var top = document.querySelector('.topline .updated-wrap');
+  var topEl = top ? top.querySelector('.updated') : null;
+  var tick = document.querySelector('.ticker-time');
+  if (!top && !tick) return;
+  function hide() {
+    if (top) top.hidden = true;
+    if (tick) { tick.hidden = true; tick.textContent = ''; }
+  }
   try {
     fetch(location.href, { method: 'HEAD', cache: 'no-store' })
       .then(function (res) { return res.headers.get('last-modified'); })
@@ -50,12 +56,11 @@ document.querySelectorAll('[data-site="newsletter"]').forEach(function (el) { el
         if (!lm) return hide();
         var d = new Date(lm);
         if (isNaN(d.getTime())) return hide();
-        /* نفس صيغة الساعة في الشريط العلوي: 12 ساعة مع ص/م */
-        var time = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
+        var txt = 'آخر تحديث ' + new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
           timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit', hour12: true
         }).format(d);
-        el.textContent = 'آخر تحديث ' + time;
-        el.hidden = false;
+        if (tick) { tick.textContent = txt; tick.hidden = false; }
+        if (topEl) { topEl.textContent = txt; top.hidden = false; }
       })
       .catch(hide);
   } catch (e) { hide(); }
@@ -90,25 +95,6 @@ document.querySelectorAll('[data-site="newsletter"]').forEach(function (el) { el
   }
   tick();
   setInterval(tick, 20000);
-})();
-
-/* 1هـ) «آخر تحديث» في الشريط العلوي: من تاريخ آخر تعديل للصفحة نفسها (last-modified)
-   بنفس صيغة الساعة 12 ساعة. لو القيمة مش موجودة أو مش مفهومة، الجزء بيتخفي
-   بدل ما نعرض وقت مزيف. */
-(function () {
-  var wrap = document.querySelector('.topline .updated-wrap');
-  if (!wrap) return;
-  var el = wrap.querySelector('.updated');
-  try {
-    var raw = document.lastModified;
-    var d = raw ? new Date(raw) : null;
-    if (!d || isNaN(d.getTime())) return;
-    var fmt = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
-      timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit', hour12: true
-    });
-    el.textContent = 'آخر تحديث ' + fmt.format(d);
-    wrap.hidden = false;
-  } catch (e) { wrap.hidden = true; }
 })();
 
 /* 1و) الطقس: درجة الحرارة الحقيقية في السويس من Open-Meteo (مجاني ومن غير مفتاح).
