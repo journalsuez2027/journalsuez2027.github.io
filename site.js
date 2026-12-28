@@ -36,19 +36,13 @@ document.querySelectorAll('[data-site="newsletter"]').forEach(function (el) { el
   window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(setTickerSpeed, 200); });
 })();
 
-/* 1ج) وقت آخر تحديث حقيقي: بنقرا تاريخ آخر تعديل من هيدر الصفحة نفسها (last-modified)
-   وبيتحوّل لتوقيت القاهرة بصيغة 12 ساعة (ص/م). نفس القيمة بتتحط في الشريط العلوي
-   وفي شريط «عاجل» عشان ما يختلفوش. لو القيمة مش موجودة أو مش مفهومة، الجزئين
-   بيتخفوا بدل ما نعرض وقت مزيف. */
+/* 1ج) وقت آخر تحديث حقيقي في شريط «عاجل» بس: بنقرا تاريخ آخر تعديل من هيدر الصفحة
+   نفسها (last-modified) وبيتحوّل لتوقيت القاهرة بصيغة 12 ساعة (ص/م). لو القيمة مش
+   موجودة أو مش مفهومة، الخانة بتختفي بدل ما نعرض وقت مزيف. */
 (function () {
-  var top = document.querySelector('.topline .updated-wrap');
-  var topEl = top ? top.querySelector('.updated') : null;
   var tick = document.querySelector('.ticker-time');
-  if (!top && !tick) return;
-  function hide() {
-    if (top) top.hidden = true;
-    if (tick) { tick.hidden = true; tick.textContent = ''; }
-  }
+  if (!tick) return;
+  function hide() { tick.hidden = true; tick.textContent = ''; }
   try {
     fetch(location.href, { method: 'HEAD', cache: 'no-store' })
       .then(function (res) { return res.headers.get('last-modified'); })
@@ -56,11 +50,10 @@ document.querySelectorAll('[data-site="newsletter"]').forEach(function (el) { el
         if (!lm) return hide();
         var d = new Date(lm);
         if (isNaN(d.getTime())) return hide();
-        var txt = 'آخر تحديث ' + new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
+        tick.textContent = 'آخر تحديث ' + new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
           timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit', hour12: true
         }).format(d);
-        if (tick) { tick.textContent = txt; tick.hidden = false; }
-        if (topEl) { topEl.textContent = txt; top.hidden = false; }
+        tick.hidden = false;
       })
       .catch(hide);
   } catch (e) { hide(); }

@@ -138,8 +138,6 @@ function renderHeader() {
       '<div class="topline-meta">' +
         /* التاريخ + الوقت: site.js بيحدّثهم من توقيت القاهرة، ولو مش اشتغل يفضل التاريخ الثابت */
         '<span class="date"><span class="date-text">' + SITE.date + '</span><span class="clock" hidden></span></span>' +
-        /* وقت آخر تحديث حقيقي من هيدر الصفحة — بيتحسب في site.js، ولو مش متاح بيفضل مخفي */
-        '<span class="updated-wrap" hidden><span class="sep"></span><span class="updated"></span></span>' +
         '<span class="sep"></span>' +
         '<span class="issue">' + SITE.issue + '</span>' +
         /* الطقس: بيتجاب لحظيًا من Open-Meteo في site.js، ولو المصدر وقع بيفضل مخفي.
