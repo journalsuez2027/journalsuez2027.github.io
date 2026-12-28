@@ -34,7 +34,18 @@ const NAV = [
   { key: "culture",        label: "ثقافة",         href: "section-culture.html" },
   { key: "investigations", label: "تقارير وتحقيقات", href: "section-investigations.html" },
   { key: "opinion",        label: "مقالات",        href: "section-opinion.html" },
-  { key: "files",          label: "ملفات",         href: "section-investigations.html" }
+  { key: "files",          label: "ملفات",         href: "section-investigations.html" },
+  /* «المزيد»: مش لينك، زرار بيفتح قائمة الأقسام اللي تحت */
+  { key: "more",           label: "المزيد",        href: "#", more: true }
+];
+
+/* ---------- قائمة «المزيد» (أقسام زيادة في النافبار) ---------- */
+const MORE_LINKS = [
+  { label: "تكنولوجيا",     href: "section-tech.html" },
+  { label: "أسعار وأسواق",  href: "section-markets.html" },
+  { label: "حوادث",         href: "section-accidents.html" },
+  { label: "تعليم وجامعات", href: "section-education.html" },
+  { label: "محافظات",       href: "section-governorates.html" }
 ];
 
 /* ---------- حسابات السوشيال ---------- */
@@ -72,7 +83,13 @@ const FOOTER_SECTIONS = [
   { label: "رياضة", href: "section-sports.html" },
   { label: "ثقافة", href: "section-culture.html" },
   { label: "تقارير وتحقيقات", href: "section-investigations.html" },
-  { label: "مقالات", href: "section-opinion.html" }
+  { label: "مقالات", href: "section-opinion.html" },
+  /* الأقسام اللي جوه «المزيد» — بتظهر في الفوتر كمان */
+  { label: "تكنولوجيا", href: "section-tech.html" },
+  { label: "أسعار وأسواق", href: "section-markets.html" },
+  { label: "حوادث", href: "section-accidents.html" },
+  { label: "تعليم وجامعات", href: "section-education.html" },
+  { label: "محافظات", href: "section-governorates.html" }
 ];
 
 const FOOTER_PAPER = [
@@ -89,6 +106,7 @@ const FOOTER_PAPER = [
 
 const ICONS = {
   facebook: '<svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.25-1.5 1.5-1.5H16.6V4.4A21 21 0 0 0 14.3 4.3c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>',
+  chev: '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
   search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
 };
 
@@ -102,8 +120,18 @@ function socialHTML(dark) {
 /* الهيدر: الشريط العلوي + الماستر + النافبار */
 function renderHeader() {
   const nav = NAV.map(function (n) {
+    if (n.more) {
+      return '<li class="nav-more" data-nav="' + n.key + '">' +
+        '<button class="nav-more-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="more-menu">' +
+        n.label + ICONS.chev + '</button></li>';
+    }
     return '<li data-nav="' + n.key + '"><a href="' + n.href + '">' + n.label + '</a></li>';
   }).join('');
+
+  /* القائمة بتتحط جوه .nav مش جوه .nav-list، لأن الشريط بيتسحب أفقيًا وبيقص أي حاجة طالعة منه */
+  const moreMenu = '<ul class="nav-more-menu" id="more-menu" hidden>' + MORE_LINKS.map(function (m) {
+    return '<li><a href="' + m.href + '">' + m.label + '</a></li>';
+  }).join('') + '</ul>';
 
   return '' +
   '<div class="topline">' +
@@ -138,7 +166,7 @@ function renderHeader() {
       '<span class="stripes"><i></i><i></i><i></i></span>' +
       '<a href="index.html#most-read" class="nav-extra">الأكثر قراءة</a>' +
     '</div>' +
-  '</div></nav>';
+  '</div>' + moreMenu + '</nav>';
 }
 
 /* شريط العاجل */

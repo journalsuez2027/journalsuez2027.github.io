@@ -112,6 +112,62 @@ document.querySelectorAll('[data-site="newsletter"]').forEach(function (el) { el
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(revealActive);
 })();
 
+/* 2ب) قائمة «المزيد»: بتفتح بالضغط (عشان الموبايل)، وبتقفل بالضغط بره أو بـEsc */
+(function () {
+  var btn = document.querySelector('.nav-more-btn');
+  var menu = document.getElementById('more-menu');
+  var nav = document.querySelector('.nav');
+  if (!btn || !menu || !nav) return;
+
+  /* الديسكتوب: القائمة بتتظبط تحت الزرار بالظبط وبتتقص على حدود الشاشة.
+     الموبايل: بتاخد عرض الشريط كله، سطر لكل قسم. */
+  function place() {
+    if (window.innerWidth <= 720) {
+      menu.style.left = '0';
+      menu.style.right = '0';
+      return;
+    }
+    menu.style.right = 'auto';
+    var r = btn.getBoundingClientRect(), nr = nav.getBoundingClientRect();
+    var w = menu.offsetWidth || 220;
+    var left = Math.max(8, Math.min(r.left - nr.left, nr.width - w - 8));
+    menu.style.left = left + 'px';
+  }
+  /* على الموبايل الزرار ممكن يكون بره الشريط، فبنقرّبه للعين قبل ما القائمة تفتح */
+  function revealButton() {
+    var strip = document.querySelector('.nav-list');
+    if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+    var r = btn.getBoundingClientRect(), sr = strip.getBoundingClientRect();
+    if (r.left < sr.left || r.right > sr.right) {
+      strip.scrollLeft += (r.left - sr.left) - Math.max(12, (sr.width - r.width) / 2);
+    }
+  }
+  function open() {
+    revealButton();
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    place();
+  }
+  function close() {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (menu.hidden) { open(); } else { close(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (menu.hidden) return;
+    if (menu.contains(e.target) || btn.contains(e.target)) return;
+    close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.key === 'Esc') && !menu.hidden) { close(); btn.focus(); }
+  });
+  window.addEventListener('resize', function () { if (!menu.hidden) place(); });
+})();
+
 /* 3) البحث: أي فورم بحث في الموقع بيودّي لصفحة النتائج */
 document.querySelectorAll('form[data-search]').forEach(function (form) {
   form.addEventListener('submit', function (e) {
@@ -277,6 +333,31 @@ const SEARCH_INDEX = [
     deck: "عمر محمد عبد الغني المسيري، صاحب «المسيري للاستثمار والتطوير العقاري»، يشرح حالة السوق العقاري في المنصورة، وما يرفع الأسعار، وكيف تغيّر الطلب.",
     href: "article-messiri.html", section: "تقارير وتحقيقات",
     tags: "عقارات المنصورة المسيري للاستثمار والتطوير العقاري أسعار العقارات وساطة عقارية سوق العقار تسويق رقمي"
+  },
+  {
+    title: "تكنولوجيا", deck: "كل ما يخص التكنولوجيا والاتصالات والخدمات الرقمية في المدينة.",
+    href: "section-tech.html", section: "تكنولوجيا",
+    tags: "تكنولوجيا تقنية اتصالات إنترنت موبايل خدمات رقمية"
+  },
+  {
+    title: "أسعار وأسواق", deck: "حركة الأسعار في الأسواق والسلع والخدمات.",
+    href: "section-markets.html", section: "أسعار وأسواق",
+    tags: "أسعار أسواق سلع خدمات سوق تجارة"
+  },
+  {
+    title: "حوادث", deck: "الحوادث والقضايا وخدمات الطوارئ.",
+    href: "section-accidents.html", section: "حوادث",
+    tags: "حوادث قضايا طوارئ إسعاف مطافئ أمن"
+  },
+  {
+    title: "تعليم وجامعات", deck: "المدارس والجامعات والتعليم الفني.",
+    href: "section-education.html", section: "تعليم وجامعات",
+    tags: "تعليم مدارس جامعات جامعة السويس تعليم فني طلاب"
+  },
+  {
+    title: "محافظات", deck: "أخبار المحافظات والمدن في الإقليم.",
+    href: "section-governorates.html", section: "محافظات",
+    tags: "محافظات مدن إقليم السويس الإسماعيلية بورسعيد"
   }
 ];
 
