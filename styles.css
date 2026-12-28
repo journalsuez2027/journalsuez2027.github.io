@@ -4,6 +4,7 @@
   --navy-2:#081735;
   --navy-3:#16305F;
   --red:#AB0110;
+  --gold:#C9A24A;
   --ink:#141B2B;
   --muted:#5C6579;
   --paper:#F6F3ED;
@@ -236,6 +237,9 @@ h1,h2,h3,h4,h5,p{margin:0}
   display:grid;place-items:center;font-size:16px;font-weight:800;flex:none;
 }
 .avatar-red{background:var(--red)}
+/* أيقونات دائرية: نفس مقاس الأفاتار ونفس الدايرة، الأيقونة SVG جواها */
+.avatar-ico{overflow:hidden}
+.avatar-ico svg{width:26px;height:26px;display:block}
 .author strong{display:block;font-size:13px;font-weight:800;line-height:1.4}
 .author span{display:block;font-size:11.5px;color:var(--muted);line-height:1.4}
 
