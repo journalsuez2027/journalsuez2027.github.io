@@ -106,28 +106,22 @@ function renderHeader() {
   }).join('');
 
   return '' +
-  '<div class="topbar">' +
-    '<div class="wrap topbar-in">' +
-      '<div class="topbar-right">' +
+  '<div class="topline">' +
+    '<div class="wrap topline-in">' +
+      '<div class="topline-meta">' +
         /* التاريخ + الوقت: site.js بيحدّثهم من توقيت القاهرة، ولو مش اشتغل يفضل التاريخ الثابت */
         '<span class="date"><span class="date-text">' + SITE.date + '</span><span class="clock" hidden></span></span><span class="sep"></span>' +
-        '<span>' + SITE.issue + '</span><span class="sep"></span>' +
-        '<span>' + SITE.weather + '</span>' +
+        '<span class="issue">' + SITE.issue + '</span><span class="sep"></span>' +
+        '<span class="weather">' + SITE.weather + '</span>' +
       '</div>' +
-      '<div class="topbar-left">' +
-        '<span class="hashtag">' + SITE.hashtag + '</span>' + socialHTML(false) +
-      '</div>' +
+      '<div class="topline-social">' + socialHTML(false) + '</div>' +
     '</div>' +
   '</div>' +
 
   '<header class="masthead">' +
     '<div class="wrap mast-in">' +
       '<a class="brand" href="index.html"><img src="assets/logo.png" alt="جورنال السويس — Journal Suez"></a>' +
-      '<div class="mast-mid">' +
-        '<div class="mast-line"></div>' +
-        '<p class="mast-kicker">' + SITE.tagline + '</p>' +
-        '<div class="mast-line"></div>' +
-      '</div>' +
+      '<p class="mast-kicker">' + SITE.tagline + '</p>' +
       '<div class="mast-tools">' +
         '<form class="search" data-search role="search">' +
           '<input type="search" name="q" placeholder="ابحث في جورنال السويس" aria-label="بحث">' +

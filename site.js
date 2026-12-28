@@ -61,7 +61,7 @@ document.querySelectorAll('[data-site="newsletter"]').forEach(function (el) { el
    فالوقت بيتحدّث لوحده، ولو اليوم اتغيّر والصفحة مفتوحة التاريخ بيتغيّر معاه.
    لو Intl مش متاح، الوقت بيفضل مخفي والتاريخ الثابت اللي في المحتوى بيفضل زي ما هو. */
 (function () {
-  var box = document.querySelector('.topbar .date');
+  var box = document.querySelector('.topline .date');
   if (!box) return;
   var dateEl = box.querySelector('.date-text');
   var clockEl = box.querySelector('.clock');
