@@ -16,7 +16,6 @@ const SITE = {
   hashtag: "#جورنال_السويس",
   date: "الأحد 27 ديسمبر 2026",
   issue: "العدد 142",
-  weather: "السويس 21°",
   about: "منصة إخبارية من مدينة السويس: أخبار المدينة والمجرى الملاحي والاقتصاد والثقافة، بتحرير يعتمد على المعلومة الموثقة.",
   copyright: "© 2026 جورنال السويس — جميع الحقوق محفوظة.",
   /* سطر التوضيح اللي بيظهر في فوتر كل الصفحات — غيّر النص هنا وبيتغير في الموقع كله */
@@ -138,9 +137,14 @@ function renderHeader() {
     '<div class="wrap topline-in">' +
       '<div class="topline-meta">' +
         /* التاريخ + الوقت: site.js بيحدّثهم من توقيت القاهرة، ولو مش اشتغل يفضل التاريخ الثابت */
-        '<span class="date"><span class="date-text">' + SITE.date + '</span><span class="clock" hidden></span></span><span class="sep"></span>' +
-        '<span class="issue">' + SITE.issue + '</span><span class="sep"></span>' +
-        '<span class="weather">' + SITE.weather + '</span>' +
+        '<span class="date"><span class="date-text">' + SITE.date + '</span><span class="clock" hidden></span></span>' +
+        /* وقت آخر تحديث حقيقي من هيدر الصفحة — بيتحسب في site.js، ولو مش متاح بيفضل مخفي */
+        '<span class="updated-wrap" hidden><span class="sep"></span><span class="updated"></span></span>' +
+        '<span class="sep"></span>' +
+        '<span class="issue">' + SITE.issue + '</span>' +
+        /* الطقس: بيتجاب لحظيًا من Open-Meteo في site.js، ولو المصدر وقع بيفضل مخفي.
+           الفاصل جوه الـwrap عشان مايفضلش خط فاضي لما الخانة تختفي */
+        '<span class="weather-wrap" hidden><span class="sep"></span><span class="weather"></span></span>' +
       '</div>' +
       '<div class="topline-social">' + socialHTML(false) + '</div>' +
     '</div>' +

@@ -42,7 +42,7 @@ document.querySelectorAll('[data-site="newsletter"]').forEach(function (el) { el
 (function () {
   var el = document.querySelector('.ticker-time');
   if (!el) return;
-  function hide() { el.hidden = true; el.textContent = ''; }
+  function hide() { wrap.hidden = true; el.textContent = ''; }
   try {
     fetch(location.href, { method: 'HEAD', cache: 'no-store' })
       .then(function (res) { return res.headers.get('last-modified'); })
@@ -50,8 +50,9 @@ document.querySelectorAll('[data-site="newsletter"]').forEach(function (el) { el
         if (!lm) return hide();
         var d = new Date(lm);
         if (isNaN(d.getTime())) return hide();
-        var time = new Intl.DateTimeFormat('en-GB', {
-          timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false
+        /* نفس صيغة الساعة في الشريط العلوي: 12 ساعة مع ص/م */
+        var time = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
+          timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit', hour12: true
         }).format(d);
         el.textContent = 'آخر تحديث ' + time;
         el.hidden = false;
@@ -74,8 +75,9 @@ document.querySelectorAll('[data-site="newsletter"]').forEach(function (el) { el
     df = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
       timeZone: 'Africa/Cairo', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
     });
-    tf = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false
+    /* ساعة 12 ساعة بأرقام لاتينية وحرف ص/م — مثال: 2:50 م */
+    tf = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
+      timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit', hour12: true
     });
   } catch (e) { clockEl.hidden = true; return; }
   function tick() {
@@ -88,6 +90,52 @@ document.querySelectorAll('[data-site="newsletter"]').forEach(function (el) { el
   }
   tick();
   setInterval(tick, 20000);
+})();
+
+/* 1هـ) «آخر تحديث» في الشريط العلوي: من تاريخ آخر تعديل للصفحة نفسها (last-modified)
+   بنفس صيغة الساعة 12 ساعة. لو القيمة مش موجودة أو مش مفهومة، الجزء بيتخفي
+   بدل ما نعرض وقت مزيف. */
+(function () {
+  var wrap = document.querySelector('.topline .updated-wrap');
+  if (!wrap) return;
+  var el = wrap.querySelector('.updated');
+  try {
+    var raw = document.lastModified;
+    var d = raw ? new Date(raw) : null;
+    if (!d || isNaN(d.getTime())) return;
+    var fmt = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
+      timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit', hour12: true
+    });
+    el.textContent = 'آخر تحديث ' + fmt.format(d);
+    wrap.hidden = false;
+  } catch (e) { wrap.hidden = true; }
+})();
+
+/* 1و) الطقس: درجة الحرارة الحقيقية في السويس من Open-Meteo (مجاني ومن غير مفتاح).
+   بتتحدّث لوحدها كل ١٠ دقايق ومن غير ما الصفحة تترفّرش، ولو المصدر وقع الخانة
+   بتفضل مخفية بدل ما تعرض رقم غلط. */
+(function () {
+  var wrap = document.querySelector('.topline .weather-wrap');
+  if (!wrap || !window.fetch) return;
+  var el = wrap.querySelector('.weather');
+  var API = 'https://api.open-meteo.com/v1/forecast?latitude=29.9668&longitude=32.5498&current=temperature_2m&timezone=Africa%2FCairo';
+  function hide() { el.hidden = true; el.textContent = ''; }
+  function load() {
+    fetch(API, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('weather http')); })
+      .then(function (j) {
+        var t = j && j.current ? j.current.temperature_2m : null;
+        if (typeof t !== 'number' || !isFinite(t)) return hide();
+        /* الرقم مع علامة الدرجة في اتجاه LTR عشان العلامة تطلع بعد الرقم مش قبله */
+        el.innerHTML = 'السويس <span dir="ltr">' + Math.round(t) + '&deg;</span>';
+        el.title = 'درجة الحرارة دلوقتي في السويس';
+        wrap.hidden = false;
+      })
+      .catch(hide);
+  }
+  load();
+  setInterval(load, 600000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
 })();
 
 /* 2) تعليم القسم الحالي في النافبار */
