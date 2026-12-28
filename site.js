@@ -444,3 +444,27 @@ const SEARCH_INDEX = [
       '<p>' + clean(item.deck) + '</p></article>';
   }).join('');
 })();
+
+/* ---------------------------------------------------------------------------
+   إحصائيات الزوار: GoatCounter — مجاني، من غير كوكيز، ومن غير أي بيانات شخصية
+   (مش بيسجّل IP ولا بيعمل بصمة للجهاز). بيعدّ كل فتح صفحة، وبيحسب الزائر
+   الفريد في اليوم من غير ما يخزّن حاجة على جهاز الزائر.
+   بنسمّي الصفحة بعنوانها العربي من غير «— جورنال السويس» عشان لوحة الإحصائيات
+   تبان مفهومة بدل أسماء الملفات.
+   لو السكربت اتمنع (أدبلوكر) أو النت قطع، مفيش أي حاجة في الصفحة بتتعطل.
+   --------------------------------------------------------------------------- */
+(function () {
+  try {
+    window.goatcounter = {
+      path: function (p) {
+        var t = (document.title || '').replace(/\s*[—–-]\s*جورنال السويس\s*$/, '').trim();
+        return t ? '/' + t : p;
+      }
+    };
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://journalsuez.goatcounter.com/count');
+    (document.body || document.documentElement).appendChild(s);
+  } catch (e) { /* الإحصائيات ما تعطّلش الموقع */ }
+})();
