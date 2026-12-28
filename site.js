@@ -5,8 +5,11 @@
    1) يركّب الهيدر والتيكر والفوتر والأكثر قراءة والنشرة من content.js
    2) يعلّم القسم الحالي في النافبار
    3) يشغّل فورم البحث (بيروح لصفحة search.html)
-   4) يعرض رسايل تأكيد للفورمات (مفيش سيرفر — الشكل بس)
+   4) يبعت فورم «اتصل بنا» وفورم النشرة على Formspree ويعرض رسالة النتيجة
    ========================================================================= */
+
+/* حساب Formspree المشترك: رسايل «اتصل بنا» واشتراكات النشرة */
+var FORMSPREE_ENDPOINT = 'https://formspree.io/f/mvkrdevw';
 
 /* 1) تركيب الأجزاء المتكررة */
 document.querySelectorAll('[data-site="site-header"]').forEach(function (el) { el.innerHTML = renderHeader(); });
@@ -178,16 +181,44 @@ document.querySelectorAll('form[data-search]').forEach(function (form) {
   });
 });
 
-/* 4) فورم النشرة: رسالة تأكيد بدون سيرفر */
+/* 4) فورم النشرة: البريد بيتبعت فعلًا على Formspree (نفس حساب صفحة التواصل) */
 document.querySelectorAll('form[data-news]').forEach(function (form) {
+  var input = form.querySelector('input[name="email"]');
+  var note = form.querySelector('[data-news-msg]');
+  var btn = form.querySelector('button[type="submit"]');
+
+  function show(html, cls) {
+    if (!note) return;
+    note.innerHTML = html;
+    note.className = 'form-note' + (cls ? ' ' + cls : '');
+    note.hidden = false;
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var input = form.querySelector('input');
-    if (!input || !input.value) return;
-    var msg = form.parentNode.querySelector('[data-news-msg]');
-    if (msg) msg.hidden = false;
-    input.value = '';
-    input.setAttribute('placeholder', 'تم التسجيل ✓');
+    var mail = (input && input.value || '').trim();
+    if (!mail || mail.indexOf('@') < 1 || mail.indexOf('.') < 2) {
+      show('اكتب بريد إلكتروني صحيح.', 'is-err');
+      return;
+    }
+    if (btn) btn.disabled = true;
+    show('بنسجّل بريدك…', '');
+
+    fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; });
+    }).then(function (res) {
+      if (!res.ok || (res.body && res.body.ok === false)) throw new Error('subscribe failed');
+      form.reset();
+      show('تم تسجيل بريدك. هنبعتلك النشرة من بكرة الصبح.', 'is-ok');
+    }).catch(function () {
+      show('ما قدرناش نسجّل بريدك. جرّب تاني بعد شوية.', 'is-err');
+    }).then(function () {
+      if (btn) btn.disabled = false;
+    });
   });
 });
 
@@ -195,7 +226,7 @@ document.querySelectorAll('form[data-news]').forEach(function (form) {
 (function () {
   var form = document.querySelector('#contact-form');
   if (!form) return;
-  var ENDPOINT = 'https://formspree.io/f/mvkrdevw';
+  var ENDPOINT = FORMSPREE_ENDPOINT;
   var note = document.querySelector('#contact-msg');
   var btn = form.querySelector('button[type="submit"]');
 

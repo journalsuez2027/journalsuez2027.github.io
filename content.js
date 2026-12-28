@@ -204,9 +204,15 @@ function renderNewsletter() {
     '<div class="wrap news-in">' +
       '<div><h2>' + NEWSLETTER.title + '</h2><p>' + NEWSLETTER.text + '</p></div>' +
       '<form class="news-form" data-news>' +
-        '<input type="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" required>' +
-        '<button type="submit">اشترك</button>' +
-        '<p class="form-note" data-news-msg hidden>تم تسجيل بريدك، هنبعتلك النشرة من بكرة الصبح.</p>' +
+        '<div class="news-row">' +
+          /* الفورم بيتبعت فعلًا على Formspree — نفس حساب صفحة «اتصل بنا» */
+          '<input type="email" name="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" required>' +
+          /* الحقلين المخفيين بيفصلوا اشتراكات النشرة عن رسايل التواصل في صندوق Formspree */
+          '<input type="hidden" name="_subject" value="جورنال السويس — اشتراك في النشرة">' +
+          '<input type="hidden" name="type" value="newsletter">' +
+          '<button type="submit">اشترك</button>' +
+        '</div>' +
+        '<p class="form-note" data-news-msg hidden role="status" aria-live="polite"></p>' +
       '</form>' +
     '</div>';
 }
