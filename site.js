@@ -457,7 +457,11 @@ const SEARCH_INDEX = [
   try {
     window.goatcounter = {
       path: function (p) {
-        var t = (document.title || '').replace(/\s*[—–-]\s*جورنال السويس\s*$/, '').trim();
+        /* اسم الجورنال بيبقى في أول العنوان في الرئيسية وفي آخره في الصفحات الداخلية، فبنشيله من الطرفين */
+        var t = (document.title || '')
+          .replace(/^\s*جورنال السويس\s*[—–-]\s*/, '')
+          .replace(/\s*[—–-]\s*جورنال السويس\s*$/, '')
+          .trim();
         return t ? '/' + t : p;
       }
     };
