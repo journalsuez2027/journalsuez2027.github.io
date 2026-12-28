@@ -94,15 +94,22 @@ document.querySelectorAll('[data-site="newsletter"]').forEach(function (el) { el
   document.querySelectorAll('.nav-list li').forEach(function (li) {
     if (li.getAttribute('data-nav') === current) li.classList.add('is-active');
   });
-  /* النافبار بيتسحب أفقيًا على الموبايل، فبنقرّب القسم الحالي للعين بدل ما يفضل بره الشاشة */
-  var active = document.querySelector('.nav-list .is-active');
-  var strip = document.querySelector('.nav-list');
-  if (active && strip && strip.scrollWidth > strip.clientWidth) {
+  /* النافبار بيتسحب أفقيًا على الموبايل، فبنقرّب القسم الحالي للعين بدل ما يفضل بره الشاشة.
+     بنعيد الحساب بعد ما الخطوط تتحمّل، لأن عرض العناصر بيتغيّر بعد تحميل خط القاهرة. */
+  function revealActive() {
+    var active = document.querySelector('.nav-list .is-active');
+    var strip = document.querySelector('.nav-list');
+    if (!active || !strip) return;
+    if (strip.scrollWidth <= strip.clientWidth) return;
     var a = active.getBoundingClientRect(), s2 = strip.getBoundingClientRect();
     if (a.left < s2.left || a.right > s2.right) {
-      strip.scrollLeft += (a.left - s2.left) - 12;
+      var gap = Math.max(12, (s2.width - a.width) / 2);
+      strip.scrollLeft += (a.left - s2.left) - gap;
     }
   }
+  revealActive();
+  window.addEventListener('load', revealActive);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(revealActive);
 })();
 
 /* 3) البحث: أي فورم بحث في الموقع بيودّي لصفحة النتائج */
