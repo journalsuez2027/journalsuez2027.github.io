@@ -32,7 +32,7 @@ const NAV = [
   { key: "economy",        label: "اقتصاد",        href: "section-economy.html" },
   { key: "sports",         label: "رياضة",         href: "section-sports.html" },
   { key: "culture",        label: "ثقافة",         href: "section-culture.html" },
-  { key: "investigations", label: "تحقيقات",       href: "section-investigations.html" },
+  { key: "investigations", label: "تقارير وتحقيقات", href: "section-investigations.html" },
   { key: "opinion",        label: "مقالات",        href: "section-opinion.html" },
   { key: "files",          label: "ملفات",         href: "section-investigations.html" }
 ];
@@ -71,7 +71,7 @@ const FOOTER_SECTIONS = [
   { label: "اقتصاد", href: "section-economy.html" },
   { label: "رياضة", href: "section-sports.html" },
   { label: "ثقافة", href: "section-culture.html" },
-  { label: "تحقيقات", href: "section-investigations.html" },
+  { label: "تقارير وتحقيقات", href: "section-investigations.html" },
   { label: "مقالات", href: "section-opinion.html" }
 ];
 

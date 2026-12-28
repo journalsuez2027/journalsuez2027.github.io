@@ -94,6 +94,15 @@ document.querySelectorAll('[data-site="newsletter"]').forEach(function (el) { el
   document.querySelectorAll('.nav-list li').forEach(function (li) {
     if (li.getAttribute('data-nav') === current) li.classList.add('is-active');
   });
+  /* النافبار بيتسحب أفقيًا على الموبايل، فبنقرّب القسم الحالي للعين بدل ما يفضل بره الشاشة */
+  var active = document.querySelector('.nav-list .is-active');
+  var strip = document.querySelector('.nav-list');
+  if (active && strip && strip.scrollWidth > strip.clientWidth) {
+    var a = active.getBoundingClientRect(), s2 = strip.getBoundingClientRect();
+    if (a.left < s2.left || a.right > s2.right) {
+      strip.scrollLeft += (a.left - s2.left) - 12;
+    }
+  }
 })();
 
 /* 3) البحث: أي فورم بحث في الموقع بيودّي لصفحة النتائج */
@@ -255,6 +264,12 @@ const SEARCH_INDEX = [
     deck: "طلاب الفرقة الثالثة بقسم الصحافة والنشر الرقمي يحوّلون مشروعهم في مقرر «الحملات الصحفية» إلى حملة توعوية بمخاطر الاحتيال المرتبط بالتبرعات، تحت شعار «أتتبرع بقلبك.. واتأكد بعقلك».",
     href: "article-donate.html", section: "ثقافة",
     tags: "تبرعك مش لعبة حملات صحفية كلية الإعلام وتكنولوجيا الاتصال الصحافة والنشر الرقمي تبرعات احتيال تحقق حملة توعوية"
+  },
+  {
+    title: "سوق العقارات في المنصورة: انتقائية وحذر والطلب لم يعد اندفاعيًا",
+    deck: "عمر محمد عبد الغني المسيري، صاحب «المسيري للاستثمار والتطوير العقاري»، يشرح حالة السوق العقاري في المنصورة، وما يرفع الأسعار، وكيف تغيّر الطلب.",
+    href: "article-messiri.html", section: "تقارير وتحقيقات",
+    tags: "عقارات المنصورة المسيري للاستثمار والتطوير العقاري أسعار العقارات وساطة عقارية سوق العقار تسويق رقمي"
   }
 ];
 

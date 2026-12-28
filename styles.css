@@ -257,7 +257,7 @@ h1,h2,h3,h4,h5,p{margin:0}
 .slist a:hover{color:var(--red)}
 .slist .time{font-size:11px;color:var(--muted);font-weight:700}
 
-/* ---------- تحقيقات ---------- */
+/* ---------- تقارير وتحقيقات ---------- */
 .invest{background:var(--paper);border-top:1px solid #E8E2D6;border-bottom:1px solid #E8E2D6;padding:38px 0}
 .invest-in{display:grid;grid-template-columns:1.55fr 1fr;gap:44px}
 .invest-head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
